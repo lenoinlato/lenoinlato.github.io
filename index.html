@@ -252,6 +252,13 @@
             }
       </style>
 
+      <script>
+            try {
+                  if (sessionStorage.getItem('lp_intro_played') === '1') {
+                        document.documentElement.classList.add('intro-done', 'page-enter');
+                  }
+            } catch (e) {}
+      </script>
 </head>
 <body>
       <div class="wrapper unselectable">
@@ -263,7 +270,7 @@
                   </span>
 
                   <ul id="menu">
-                        <li><a href="index.html">home</a></li>
+                        <li><a class="under" href="index.html">home</a></li>
                         <li><a href="sound.html">sound</a></li>
                         <li><a href="video.html">video</a></li>
                         <li><a href="projects.html">projects</a></li>
@@ -284,7 +291,7 @@
                   <div class="close-btn">close</div>
 
                   <ul id="menu">
-                        <li><a href="index.html">home</a></li>
+                        <li><a class="under" href="index.html">home</a></li>
                         <li><a href="sound.html">sound</a></li>
                         <li><a href="video.html">video</a></li>
                         <li><a href="projects.html">projects</a></li>
@@ -453,31 +460,34 @@
 
       // navigation ends here
 
+      if (!document.documentElement.classList.contains('intro-done')) {
       // nav animation
 
-      TweenMax.from("#name", 1, {
-            delay: 0.2,
-            y: 10,
-            opacity: 0,
-            ease: Expo.easeInOut
-      })
+            TweenMax.from("#name", 1, {
+                  delay: 0.2,
+                  y: 10,
+                  opacity: 0,
+                  ease: Expo.easeInOut
+            })
 
-      TweenMax.from("#hero", 1, {
-            delay: 0.4,
-            y: 10,
-            opacity: 0,
-            ease: Expo.easeInOut
-      })
+            TweenMax.from("#hero", 1, {
+                  delay: 0.4,
+                  y: 10,
+                  opacity: 0,
+                  ease: Expo.easeInOut
+            })
 
-      TweenMax.staggerFrom("#menu li a", 1, {
-            delay: 0.4,
-            opacity: 0,
-            ease: Expo.easeInOut
-      }, 0.1);
+            TweenMax.staggerFrom("#menu li a", 1, {
+                  delay: 0.4,
+                  opacity: 0,
+                  ease: Expo.easeInOut
+            }, 0.1);
 
-      // nav animation ends
+            // nav animation ends
 
-      new WOW().init();
+            new WOW().init();
+            try { sessionStorage.setItem('lp_intro_played', '1'); } catch (e) {}
+      }
 
       // horizontal background video gallery (Desktop: Drag | Mobile: Vertical Scroll)
       (function() {
@@ -690,5 +700,6 @@
       // horizontal background video gallery ends here
 
       </script>
+      <script src="assets/js/transitions.js"></script>
 </body>
 </html>

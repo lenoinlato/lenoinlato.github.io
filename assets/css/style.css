@@ -124,6 +124,12 @@ nav #menu li a:hover {
       text-decoration: underline;
 }
 
+.under,
+nav #menu li a.under,
+#resize #menu li a.under {
+      text-decoration: underline;
+}
+
 #toggle {
       position: absolute;
       right: 30px;
@@ -1239,4 +1245,33 @@ textarea:focus {
     width: 80vw;
     height: 55vh;
   }
+}
+
+/*--------------- first-visit intro & page fade transitions --------------- */
+html.intro-done .appearHERE,
+html.intro-done .appearLONG,
+html.intro-done .fadeInLeft,
+html.intro-done .fadeInRight {
+      -webkit-animation: none !important;
+      -moz-animation: none !important;
+      -o-animation: none !important;
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+}
+
+.wrapper > :not(nav):not(#resize) {
+      transition: opacity 0.32s ease;
+}
+
+html.page-enter .wrapper > :not(nav):not(#resize),
+html.page-leaving .wrapper > :not(nav):not(#resize) {
+      opacity: 0 !important;
+      transition: opacity 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+      .wrapper > :not(nav):not(#resize) {
+            transition: none !important;
+      }
 }
