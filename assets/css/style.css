@@ -545,6 +545,9 @@ nav #menu li a.under,
       float: left;
       margin-right: 2%;
       color: rgb(170, 170, 170);
+}
+
+.hero-content a:not(.fa) {
       font-family: 'Kantumruy Pro', sans-serif !important;
 }
 
@@ -710,9 +713,11 @@ textarea:focus {
 /* SOCIAL NETWORKS */
 
 .fa {
+      font-family: FontAwesome !important;
       padding: 20px;
       font-size: 30px;
-      width: 30px;
+      width: auto;
+      display: inline-block;
       text-align: center;
       text-decoration: none;
       border-radius: 50%;

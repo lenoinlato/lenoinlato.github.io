@@ -31,13 +31,6 @@
       <link rel="stylesheet" href="animate.css">
       <script src="assets/js/wow.min.js"></script>
 
-      <script>
-            try {
-                  if (sessionStorage.getItem('lp_intro_played') === '1') {
-                        document.documentElement.classList.add('intro-done', 'page-enter');
-                  }
-            } catch (e) {}
-      </script>
 </head>
 <body>
       <style>
@@ -131,25 +124,27 @@
             <div class="footer">
                   <div class="container">
 
-                        <div class="hr"></div>
+                        <div class="hr">
+                              <div class="row"></div>
+                        </div>
 
                         <br><br>
 
                         <div class="info">
-                              <div class="row align-items-center">
-                                    <div class="col-lg text-center" id="personal">
-                                          <h4 class="wow fadeInUp text-center" data-wow-delay="0.2s"><a href="https://www.instagram.com/lenoinlato">@lenoinlato</a></h4>
+                              <div class="row container">
+                                    <div class="col-lg" id="personal">
+                                          <p class="wow fadeInUp"></p>
+                                          <h4 class="wow fadeInUp text-center " data-wow-delay="0.2s"><a href = "https://www.instagram.com/lenoinlato">@lenoinlato</a></h4>
                                           <br><br>
                                     </div>
 
-                                    <div class="col-lg text-center" id="address">
-                                          <p class="wow fadeInUp text-center" data-wow-delay="0.2s">what do you have in mind?</p>
-                                          <h4 class="wow fadeInUp text-center" data-wow-delay="0.2s"><a href="mailto:lenoinlato@gmail.com">lenoinlato@gmail.com</a></h4>
+                                    <div class="col-lg" id="address">
+                                          <p class="wow fadeInUp text-center" data-wow-delay="2s">what do you have in mind?</p>
+                                          <h4 class="wow fadeInUp text-center" data-wow-delay="0.2s"><a href = "mailto: lenoinlato@gmail.com">lenoinlato@gmail.com</a></h4>
                                           <br><br>
                                     </div>
-
-                                    <div class="col-lg text-center">
-                                          <h2 class="wow fadeInUp text-center" data-wow-delay="0.2s"><a href="https://www.instagram.com/lenoinlato" class="fa fa-instagram" aria-label="Instagram"></a></h2>
+                                    <div class="col-lg justify-content-center">
+                                                <h2 class="wow fadeInUp text-center " data-wow-delay="0.2s"><a href="https://www.instagram.com/thisisfolden" class=" fa fa-instagram wow fadeInUp" data-wow-delay="0.4s"></a></h2>
                                           <br><br>
                                     </div>
                               </div>
@@ -198,34 +193,31 @@
 
       // navigation ends here
 
-      if (!document.documentElement.classList.contains('intro-done')) {
       // nav animation
 
-            TweenMax.from("#name", 1, {
-                  delay: 0.2,
-                  y: 10,
-                  opacity: 0,
-                  ease: Expo.easeInOut
-            })
+      TweenMax.from("#name", 1, {
+            delay: 0.2,
+            y: 10,
+            opacity: 0,
+            ease: Expo.easeInOut
+      })
 
-            TweenMax.from("#hero", 1, {
-                  delay: 0.4,
-                  y: 10,
-                  opacity: 0,
-                  ease: Expo.easeInOut
-            })
+      TweenMax.from("#hero", 1, {
+            delay: 0.4,
+            y: 10,
+            opacity: 0,
+            ease: Expo.easeInOut
+      })
 
-            TweenMax.staggerFrom("#menu li a", 1, {
-                  delay: 0.4,
-                  opacity: 0,
-                  ease: Expo.easeInOut
-            }, 0.1);
+      TweenMax.staggerFrom("#menu li a", 1, {
+            delay: 0.4,
+            opacity: 0,
+            ease: Expo.easeInOut
+      }, 0.1);
 
-            // nav animation ends
+      // nav animation ends
 
-            new WOW().init();
-            try { sessionStorage.setItem('lp_intro_played', '1'); } catch (e) {}
-      }
+      new WOW().init();
 
       </script>
 
@@ -339,6 +331,5 @@
         .catch(error => console.error('Erro ao carregar concertos:', error));
       </script>   
 
-      <script src="assets/js/transitions.js"></script>
 </body>
 </html>

@@ -349,3 +349,11 @@ h6 {
 .lq-oha::after {
     content: "Líquen - Ontem, Hoje ou Amanhã";
 }
+
+.anoitecer {
+    background: url(assets/anoitecer.jpg) no-repeat 50% 50%;
+    background-size: cover;
+}
+.anoitecer::after {
+    content: "ANOITECER";
+}
