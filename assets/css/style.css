@@ -1080,102 +1080,118 @@ textarea:focus {
 }
 
 .tour-list {
-	padding: 0px 0 70px;
+	padding: 0 0 40px;
+	list-style: none;
 }
 
 .tour-list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	column-gap: 20px;
+	padding: 18px 0;
+	border-top: 1px solid #222;
 	border-bottom: 1px solid #222;
-	list-style: outside none none;
-	display: table;
-	width: 100%;
-	padding-bottom: 15px;
-	padding-top: 10px;
-      padding-left: 2vh;
-}
-
-.tour-list li:first-child {
-	border-top: none;
-}
-
-.tour-list li:last-child {
-	border-bottom: none;
+	--indent: 100px;
 }
 
 .tour-date {
-	font-size: 30px;
-	float: left;
-	color: #fff;
+	flex: 0 0 80px;
+	font-size: clamp(1.5rem, 3vw, 2rem);
 	font-weight: 700;
+	line-height: 1.1;
+	color: #fff;
 }
 
 .tour-date span {
 	display: block;
-	font-size: 17px;
-	margin: -10px 0px 0px;
+	margin-top: 0.15rem;
+	font-size: clamp(0.8rem, 1.2vh, 1rem);
 	font-weight: 400;
-	text-align: right;
+	text-align: left;
 }
 
-.tour-date span em {
-	font-size: 13px;
-	font-style: normal;
-	margin: 0 -3px;
-	display: none;
+.tour-date .tour-year {
+	color: #bbbbbb;
+	font-size: clamp(0.7rem, 1vh, 0.85rem);
 }
 
 .tour-info {
-	margin-left: 20px;
-	display: inline-block;
+	flex: 1 1 260px;
+	min-width: 0;
+	margin-top: 0.15rem;
+	font-size: clamp(1.1rem, 2.2vh, 1.5rem);
 	font-weight: 300;
-	margin-top: 7px;
-	font-size: 3vh;
-	color: #FFF;
+	color: #fff;
 }
 
 .tour-info3 {
-	margin-left: 20px;
-	display: inline-block;
+	flex: 0 1 auto;
+	min-width: 0;
+	margin-top: 0.2rem;
+	font-size: clamp(0.85rem, 1.5vh, 1rem);
 	font-weight: 300;
-	margin-top: 7px;
-	font-size: 2vh;
-	color: #FFF;
-}
-
-
-.tour-info a {
-	color: #fff;
-	font-size: 2vh;
-	background: rgb(97, 2, 134);
-	padding: 4px 12px;
-	border-radius: 4px;
+	color: #dddddd;
 }
 
 .tour-info2 {
-      margin-left: 50px;
-	color: #010101;
-      display: inline-block;
-	text-transform: uppercase;
-	letter-spacing: 1px;
-	font-size: 2vh;
-	background: #fff;
+	flex: 0 0 calc(100% - var(--indent));
+	margin-left: var(--indent);
 	padding: 4px 10px;
+	background: #fff;
 	border-radius: 1px;
+	color: #010101;
+	font-size: clamp(0.7rem, 1.4vh, 0.9rem);
+	letter-spacing: 1px;
+	text-transform: uppercase;
 }
-
 
 .tour-ticket {
-	margin-left: 6vh;
-	display: block;
+	margin-left: auto;
+	min-width: max-content;
 }
 
-.tour-ticket a {
-	color: #010101;
-	text-transform: uppercase;
-	letter-spacing: 1px;
-	font-size: 1.1vh;
-	background: #fff;
+.tour-ticket a,
+.tour-ticket span {
+	display: inline-block;
 	padding: 4px 10px;
 	border-radius: 1px;
+	background: #fff;
+	color: #010101;
+	font-size: clamp(0.7rem, 1.1vh, 0.9rem);
+	letter-spacing: 1px;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.tour-ticket a:hover {
+	background: #e6e6e6;
+}
+
+.tour-ticket a:focus-visible,
+.tour-ticket span:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+
+.tour-ticket span {
+	cursor: default;
+}
+
+@media (max-width: 700px) {
+	.tour-list li {
+		--indent: 78px;
+		column-gap: 14px;
+	}
+
+	.tour-date {
+		flex-basis: 64px;
+	}
+
+	.tour-info3,
+	.tour-ticket {
+		margin-left: var(--indent);
+	}
 }
 
 

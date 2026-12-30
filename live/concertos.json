@@ -1,5 +1,18 @@
 [
   {
+    "isoDate": "2027-01-08",
+    "nome": "Ecos e Sombras da Capela Real Portuguesa",
+    "local": "Centro Cultural de Belém, Lisboa, PT",
+    "projeto": "ARTE MINIMA",
+    "bilhetes": "https://www.bol.pt/Comprar/Bilhetes/180267/1956342/Sectores"
+  },
+  {
+    "isoDate": "2027-01-15",
+    "nome": "TBA",
+    "local": "Porto, PT",
+    "projeto": "TBA"
+  },
+  {
     "isoDate": "2027-01-20",
     "nome": "Teatro Municipal de Bragança",
     "local": "Bragança, PT",
@@ -10,6 +23,30 @@
     "nome": "Teatro Joaquim de Almeida",
     "local": "Montijo, PT",
     "projeto": "Líquen"
+  },
+  {
+    "isoDate": "2027-03-12",
+    "nome": "TBA",
+    "local": "Pombal, PT",
+    "projeto": "Líquen"
+  },
+  {
+    "isoDate": "2027-03-20",
+    "nome": "TBA",
+    "local": "Porto, PT",
+    "projeto": "TBA"
+  },
+  {
+    "isoDate": "2027-05-15",
+    "nome": "TBA",
+    "local": "Paredes de Coura, PT",
+    "projeto": "TBA"
+  },
+  {
+    "isoDate": "2027-05-29",
+    "nome": "TBA",
+    "local": "Paredes de Coura, PT",
+    "projeto": "TBA"
   },
   {
     "isoDate": "2026-12-04",

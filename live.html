@@ -3,10 +3,21 @@
 <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta http-equiv="X-UA-Compatible" content="ie=edge">
-      <meta name="author" content="harrnish">
+      <title>Live | Leonardo Patrício</title>
+      <meta name="description" content="Live dates and a past concert archive for Leonardo Patrício.">
+      <meta name="author" content="Leonardo Patrício">
+      <meta name="theme-color" content="#0f0f0f">
+      <link rel="canonical" href="https://lenoinlato.pt/live.html">
 
-      <title>LEONARDO PATRÍCIO</title>
+      <meta property="og:type" content="website">
+      <meta property="og:title" content="Live | Leonardo Patrício">
+      <meta property="og:description" content="Live dates and a past concert archive for Leonardo Patrício.">
+      <meta property="og:url" content="https://lenoinlato.pt/live.html">
+      <meta property="og:image" content="https://lenoinlato.pt/assets/images/emergente.jpeg">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="Live | Leonardo Patrício">
+      <meta name="twitter:description" content="Live dates and a past concert archive for Leonardo Patrício.">
+      <meta name="twitter:image" content="https://lenoinlato.pt/assets/images/emergente.jpeg">
 
       <!-- stylesheet -->
       <link rel="stylesheet" href="assets/css/style.css">
@@ -16,31 +27,257 @@
 
       <!-- bootstrap cdns -->
       <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-      <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
 
       <!-- google fonts -->
-      <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro&family=Lato&family=Oswald&display=swap" rel="stylesheet"> 
-      <!-- font-family: 'Kantumruy Pro', sans-serif;
-      font-family: 'Lato', sans-serif;
-      font-family: 'Oswald', sans-serif; -->
-
-      <!-- terminal effect -->
-      <script src="assets/js/t.min.js"></script>
+      <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro&amp;family=Lato&amp;family=Oswald&amp;display=swap" rel="stylesheet">
 
       <!-- for on scroll animations -->
-      <link rel="stylesheet" href="animate.css">
+      <link rel="stylesheet" href="assets/css/animate.css">
       <script src="assets/js/wow.min.js"></script>
 
-</head>
-<body>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+      <link rel="preconnect" href="https://stackpath.bootstrapcdn.com">
+
       <style>
             .under {
                   text-decoration: underline;
             }
+
+            .skip-link {
+                  position: absolute;
+                  top: -100px;
+                  left: 16px;
+                  z-index: 100;
+                  padding: 12px 16px;
+                  background: #fff;
+                  color: #0f0f0f;
+                  text-decoration: none;
+            }
+
+            .skip-link:focus {
+                  top: 16px;
+            }
+
+            main {
+                  padding-top: clamp(96px, 14vh, 140px);
+                  scroll-margin-top: 100px;
+            }
+
+            main:focus {
+                  outline: none;
+            }
+
+            .live-inner {
+                  width: 100%;
+                  max-width: 1200px;
+                  margin: 0 auto;
+                  padding: 0 clamp(16px, 4vw, 40px);
+            }
+
+            .live-title {
+                  margin: 0 0 2rem;
+                  font-family: 'Oswald', sans-serif;
+                  font-size: clamp(2rem, 5vw, 4rem);
+                  font-weight: 300;
+                  line-height: 1;
+                  letter-spacing: 0.04em;
+                  text-transform: uppercase;
+            }
+
+            .live-hero {
+                  margin: 0 0 2rem;
+            }
+
+            .live-hero img {
+                  display: block;
+                  width: 100%;
+                  max-width: 1080px;
+                  height: auto;
+                  margin: 0 auto;
+            }
+
+            .live-caption {
+                  margin-top: 1rem;
+                  color: #bbbbbb;
+                  font-size: 0.95rem;
+            }
+
+            .live-caption a {
+                  color: inherit;
+            }
+
+            .live-caption a:hover,
+            .live-caption a:focus-visible {
+                  color: #fff;
+                  text-decoration: none;
+            }
+
+            .live-section-title {
+                  margin: 2.5rem 0 1rem;
+                  font-family: 'Oswald', sans-serif;
+                  font-size: clamp(1.4rem, 3vw, 2rem);
+                  font-weight: 300;
+                  letter-spacing: 0.08em;
+                  text-transform: uppercase;
+            }
+
+            .live-empty {
+                  margin: 1rem 0 0;
+                  color: #bbbbbb;
+            }
+
+            .live-error {
+                  margin: 2rem 0 0;
+                  padding: 1rem;
+                  border: 1px solid #a33;
+                  background: #2a1111;
+                  color: #ffdcdc;
+            }
+
+            .live-error button {
+                  margin-top: 0.75rem;
+                  padding: 0.5rem 1rem;
+                  border: 1px solid currentColor;
+                  background: transparent;
+                  color: inherit;
+                  cursor: pointer;
+            }
+
+            .year-group {
+                  margin-top: 2rem;
+            }
+
+            .year-group summary {
+                  display: flex;
+                  align-items: baseline;
+                  gap: 1rem;
+                  padding: 0.75rem 0;
+                  border-bottom: 1px solid #222;
+                  cursor: pointer;
+                  font-family: 'Oswald', sans-serif;
+                  font-size: 1.1rem;
+                  letter-spacing: 0.08em;
+                  list-style: none;
+                  text-transform: uppercase;
+            }
+
+            .year-group summary::-webkit-details-marker {
+                  display: none;
+            }
+
+            .year-group summary::after {
+                  margin-left: auto;
+                  content: "+";
+            }
+
+            .year-group[open] summary::after {
+                  content: "-";
+            }
+
+            .year-group summary:focus-visible {
+                  outline: 2px solid #fff;
+                  outline-offset: 3px;
+            }
+
+            .year-group .tour-list {
+                  padding: 0 0 0.5rem;
+            }
+
+            #toggle,
+            .close-btn {
+                  appearance: none;
+                  -webkit-appearance: none;
+                  padding: 0;
+                  border: 0;
+                  background: transparent;
+                  color: inherit;
+                  font: inherit;
+            }
+
+            #toggle {
+                  width: auto;
+                  height: auto;
+                  margin-left: 16px;
+                  font-size: 14px;
+                  letter-spacing: 0.08em;
+                  text-transform: uppercase;
+            }
+
+            #toggle:focus-visible,
+            .close-btn:focus-visible {
+                  outline: 2px solid #fff;
+                  outline-offset: 3px;
+            }
+
+            #resize .menu-mobile {
+                  height: 90px;
+                  position: absolute;
+                  left: 45%;
+                  transform: translateX(-40%);
+                  text-align: center;
+                  display: table-cell;
+                  vertical-align: middle;
+            }
+
+            #resize .menu-mobile li {
+                  display: block;
+                  min-height: 50px;
+                  padding: 10px 0;
+                  font-size: 50px;
+                  font-weight: bold;
+                  text-align: center;
+                  cursor: pointer;
+                  transition: all 0.3s ease-out;
+            }
+
+            #resize li:nth-child(1) {
+                  margin-top: 140px;
+            }
+
+            #resize .menu-mobile li a {
+                  color: #fff;
+            }
+
+            #resize .menu-mobile li a:hover {
+                  text-decoration: none;
+            }
+
+            .tour-info,
+            .tour-info3,
+            .tour-info2 {
+                  overflow-wrap: anywhere;
+            }
+
+            .tour-ticket a:focus-visible,
+            .tour-ticket span:focus-visible {
+                  outline: 2px solid #fff;
+                  outline-offset: 3px;
+            }
+
+            @media (max-width: 768px) {
+                  .live-title {
+                        margin-bottom: 1.5rem;
+                  }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                  .wow,
+                  .fadeInLeft,
+                  .fadeInRight {
+                        animation: none !important;
+                        opacity: 1 !important;
+                        transform: none !important;
+                  }
+            }
       </style>
+
+</head>
+<body>
+      <a class="skip-link" href="#main">Skip to content</a>
       <div class="wrapper">
 
-            <!--------------- navbar starts here --------------->
             <nav>
                   <span id="name">
                         <a href="index.html">LEONARDO PATRÍCIO</a>
@@ -52,76 +289,73 @@
                         <li><a href="video.html">video</a></li>
                         <li><a href="projects.html">projects</a></li>
                         <li><a href="discography.html">discography</a></li>
-                        <li><a class="under" href="live.html">live</a></li>
+                        <li><a class="under" href="live.html" aria-current="page">live</a></li>
                         <li><a href="studio.html">studio</a></li>
                         <li><a href="about.html">about</a></li>
                         <li><a href="mailto:lenoinlato@gmail.com">let's talk</a></li>
                   </ul>
 
-                  <div id="toggle">
-                        <div class="span">menu</div>
-                  </div>
-
+                  <button type="button" id="toggle" aria-label="Open menu" aria-controls="resize" aria-expanded="false">
+                        <span class="span" aria-hidden="true">menu</span>
+                  </button>
             </nav>
 
             <div id="resize">
-                  <div class="close-btn">close</div>
+                  <button type="button" class="close-btn" id="close-menu" aria-label="Close menu">close</button>
 
-                  <ul id="menu">
+                  <ul class="menu-mobile" id="menu-mobile">
                         <li><a href="index.html">home</a></li>
                         <li><a href="sound.html">sound</a></li>
                         <li><a href="video.html">video</a></li>
                         <li><a href="projects.html">projects</a></li>
                         <li><a href="discography.html">discography</a></li>
-                        <li><a class="under" href="live.html">live</a></li>
+                        <li><a class="under" href="live.html" aria-current="page">live</a></li>
                         <li><a href="studio.html">studio</a></li>
                         <li><a href="about.html">about</a></li>
                         <li><a href="mailto:lenoinlato@gmail.com">let's talk</a></li>
                   </ul>
             </div>
-            <!--------------- navbar ends here --------------->
 
-            <!--------------- hero section starts here --------------> 
-            <div class="her" id="her">
-            </div>
+            <main id="main" tabindex="-1">
+                  <div class="live-inner">
+                        <h1 id="page-title" class="live-title">Live</h1>
 
-            <!--------------- hero section ends here --------------->
+                        <figure class="live-hero fadeInLeft">
+                              <img src="assets/images/emergente.jpeg" alt="Live performance photo" width="1080" height="334" decoding="async">
+                              <figcaption class="live-caption">
+                                    <a href="https://www.instagram.com/catarinasantosdiary" target="_blank" rel="noopener noreferrer">@catarinasantosdiary</a>
+                              </figcaption>
+                        </figure>
 
-            <!--------------- content starts here --------------->
-
-            <div class="container-fluid">
-                  <br><br>
-                  <div class="row fadeInLeft ">
-                              <img src="assets/images/emergente.jpeg" alt="live" width="1200">
-                              
-                  </div> 
-                  <h6 class="fadeInLeft">@catarinasantosdiary</h6>
-                  <br><br><br>
-                  <div class="row fadeInLeft">
-                        
-                        <div class="col-md">
-                              
-                              <!-- Secção para Concertos Futuros (Sem título nenhum) -->
-                              <div id="seccao-futuros">
+                        <section id="seccao-futuros" aria-labelledby="upcoming-title">
+                              <h2 id="upcoming-title" class="live-section-title">Upcoming</h2>
                               <ul class="tour-list" id="lista-futuros"></ul>
-                              </div>
+                              <p id="futuros-empty" class="live-empty" hidden>No upcoming dates at the moment.</p>
+                        </section>
 
-                              <!-- Secção para Concertos Passados (Arquivo) -->
-                              <div id="seccao-passados">
-                              <!-- O JavaScript vai injetar o título "PAST DATES", os anos e as listas aqui -->
-                              </div>
+                        <section id="seccao-passados" aria-labelledby="past-title">
+                              <h2 id="past-title" class="live-section-title">Past dates</h2>
+                              <div id="passados-content"></div>
+                              <p id="passados-empty" class="live-empty" hidden>No past dates yet.</p>
+                        </section>
 
-                        </div> 
-            </div>
-            
-            <br><br>
-                  <br><br>
-            </div>
+                        <p id="live-loading" class="live-empty" hidden>Loading dates...</p>
+                        <div id="live-error" class="live-error" role="alert" hidden>
+                              Could not load the concert dates. Please try again later.
+                              <br>
+                              <button type="button" id="retry-live">Try again</button>
+                        </div>
+
+                        <noscript>
+                              <p class="live-empty">Enable JavaScript to see the concert dates.</p>
+                        </noscript>
+                  </div>
+            </main>
 
             <!--------------- content ends here --------------->
 
             <!--------------- footer starts here --------------->
-            <div class="footer">
+            <footer class="footer">
                   <div class="container">
 
                         <div class="hr">
@@ -133,24 +367,23 @@
                         <div class="info">
                               <div class="row container">
                                     <div class="col-lg" id="personal">
-                                          <p class="wow fadeInUp"></p>
-                                          <h4 class="wow fadeInUp text-center " data-wow-delay="0.2s"><a href = "https://www.instagram.com/lenoinlato">@lenoinlato</a></h4>
+                                          <h4 class="wow fadeInUp text-center " data-wow-delay="0.2s"><a href="https://www.instagram.com/lenoinlato" rel="noopener noreferrer">@lenoinlato</a></h4>
                                           <br><br>
                                     </div>
 
                                     <div class="col-lg" id="address">
                                           <p class="wow fadeInUp text-center" data-wow-delay="2s">what do you have in mind?</p>
-                                          <h4 class="wow fadeInUp text-center" data-wow-delay="0.2s"><a href = "mailto: lenoinlato@gmail.com">lenoinlato@gmail.com</a></h4>
+                                          <h4 class="wow fadeInUp text-center" data-wow-delay="0.2s"><a href="mailto:lenoinlato@gmail.com">lenoinlato@gmail.com</a></h4>
                                           <br><br>
                                     </div>
                                     <div class="col-lg justify-content-center">
-                                                <h2 class="wow fadeInUp text-center " data-wow-delay="0.2s"><a href="https://www.instagram.com/thisisfolden" class=" fa fa-instagram wow fadeInUp" data-wow-delay="0.4s"></a></h2>
+                                                <h2 class="wow fadeInUp text-center " data-wow-delay="0.2s"><a href="https://www.instagram.com/thisisfolden" class="fa fa-instagram wow fadeInUp" data-wow-delay="0.4s" aria-label="Instagram" rel="noopener noreferrer"></a></h2>
                                           <br><br>
                                     </div>
                               </div>
                         </div>
                   </div>
-            </div>
+            </footer>
             <!--------------- footer ends here --------------->
 
             <br><br><br><br>
@@ -162,174 +395,376 @@
 
 
       <script>
-            // When the user clicks on <div>, open the popup
-            function myFunction() {
-              var popup = document.getElementById("myPopup");
-              popup.classList.toggle("show");
-            }
-      </script>
+            (function () {
+                  "use strict";
 
+                  var toggle = document.getElementById("toggle");
+                  var resize = document.getElementById("resize");
+                  var closeBtn = document.getElementById("close-menu");
+                  var menuLinks = resize.querySelectorAll("#menu-mobile a");
+                  var desktopQuery = window.matchMedia("(min-width: 768px)");
+                  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      <script src="https://code.jquery.com/jquery-3.4.1.js"></script>
-      <script type="text/javascript">
+                  function setMenu(open) {
+                        toggle.classList.toggle("on", open);
+                        resize.classList.toggle("active", open);
+                        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+                        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+                  }
 
+                  function openMenu() {
+                        setMenu(true);
+                        var first = menuLinks[0] || closeBtn;
+                        if (first) first.focus();
+                  }
 
-      // navigation starts here
+                  function closeMenu(returnFocus) {
+                        setMenu(false);
+                        if (returnFocus) toggle.focus();
+                  }
 
-      $("#toggle").click(function() {
-            $(this).toggleClass('on');
-            $("#resize").toggleClass("active");
-      });
+                  toggle.addEventListener("click", function () {
+                        if (resize.classList.contains("active")) {
+                              closeMenu(true);
+                        } else {
+                              openMenu();
+                        }
+                  });
 
-      $("#resize ul li a").click(function() {
-            $(this).toggleClass('on');
-            $("#resize").toggleClass("active");
-      });
+                  closeBtn.addEventListener("click", function () {
+                        closeMenu(true);
+                  });
 
-      $(".close-btn").click(function() {
-            $(this).toggleClass('on');
-            $("#resize").toggleClass("active");
-      });
+                  menuLinks.forEach(function (link) {
+                        link.addEventListener("click", function () {
+                              setMenu(false);
+                        });
+                  });
 
-      // navigation ends here
+                  document.addEventListener("keydown", function (event) {
+                        if (!resize.classList.contains("active")) return;
 
-      // nav animation
+                        if (event.key === "Escape") {
+                              closeMenu(true);
+                              return;
+                        }
 
-      TweenMax.from("#name", 1, {
-            delay: 0.2,
-            y: 10,
-            opacity: 0,
-            ease: Expo.easeInOut
-      })
+                        if (event.key !== "Tab") return;
 
-      TweenMax.from("#hero", 1, {
-            delay: 0.4,
-            y: 10,
-            opacity: 0,
-            ease: Expo.easeInOut
-      })
+                        var focusable = resize.querySelectorAll('a[href], button:not([disabled])');
+                        if (!focusable.length) return;
 
-      TweenMax.staggerFrom("#menu li a", 1, {
-            delay: 0.4,
-            opacity: 0,
-            ease: Expo.easeInOut
-      }, 0.1);
+                        var first = focusable[0];
+                        var last = focusable[focusable.length - 1];
 
-      // nav animation ends
+                        if (event.shiftKey && document.activeElement === first) {
+                              event.preventDefault();
+                              last.focus();
+                        } else if (!event.shiftKey && document.activeElement === last) {
+                              event.preventDefault();
+                              first.focus();
+                        }
+                  });
 
-      new WOW().init();
+                  desktopQuery.addEventListener("change", function (event) {
+                        if (event.matches) setMenu(false);
+                  });
 
+                  if (!reduceMotion) {
+                        TweenMax.from("#name", 1, {
+                              delay: 0.2,
+                              y: 10,
+                              opacity: 0,
+                              ease: Expo.easeInOut
+                        });
+
+                        TweenMax.staggerFrom("#menu li a", 1, {
+                              delay: 0.4,
+                              opacity: 0,
+                              ease: Expo.easeInOut
+                        }, 0.1);
+                  }
+
+                  new WOW().init();
+            })();
       </script>
 
     <script>
-    fetch('live/concertos.json')
-        .then(response => response.json())
-        .then(concertos => {
-            // Data de hoje (ex: "2026-05-01")
-            const hoje = new Date().toISOString().split('T')[0];
-            
-            // 1. Separar as datas
-            const futuros = concertos.filter(c => c.isoDate >= hoje);
-            const passados = concertos.filter(c => c.isoDate < hoje);
+            (function () {
+                  "use strict";
 
-            // 2. Ordenar cronologicamente
-            futuros.sort((a, b) => a.isoDate.localeCompare(b.isoDate)); // Mais próximo primeiro
-            passados.sort((a, b) => b.isoDate.localeCompare(a.isoDate)); // Mais recente primeiro
+                  var meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
-            // Dicionário de meses em Português
-            const nomesDosMeses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+                  function startOfToday() {
+                        var today = new Date();
+                        today.setHours(0, 0, 0, 0);
+                        return today;
+                  }
 
-            // Função central para desenhar cada linha do concerto
-            function gerarHTMLConcerto(c) {
-                const pedacosData = c.isoDate.split('-'); 
-                
-                // Se o concerto tiver o campo "diaExtra", usa-o (ex: "22 e 23"). Senão, usa o dia normal calculado.
-                const diaCalculado = c.diaExtra ? c.diaExtra : parseInt(pedacosData[2], 10); 
-                
-                // Calcula o mês em texto (Ex: 03 -> "Mar")
-                const mesNumero = parseInt(pedacosData[1], 10);
-                const mesCalculado = nomesDosMeses[mesNumero - 1];
+                  function parseISODate(isoDate) {
+                        if (typeof isoDate !== "string") return null;
+                        var parts = isoDate.split("-");
+                        if (parts.length !== 3) return null;
+                        var year = Number(parts[0]);
+                        var month = Number(parts[1]);
+                        var day = Number(parts[2]);
+                        if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return null;
+                        var date = new Date(year, month - 1, day);
+                        if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+                        return date;
+                  }
 
-                // Prepara a div do Projeto
-                let htmlProjeto = c.projeto && c.projeto.trim() !== '' ? `<div class="tour-info2">${c.projeto}</div>` : '';
-                
-                // Prepara a div dos Bilhetes ou da "Info Extra"
-                let htmlBilhetes = '';
-                if (c.bilhetes && c.bilhetes.trim() !== '') {
-                    // Link normal para bilheteira
-                    htmlBilhetes = `<div class="tour-ticket"><a href="${c.bilhetes}" target="_blank">Bilhetes</a></div>`;
-                } else if (c.infoExtra && c.infoExtra.trim() !== '') {
-                    // Falso botão sem link para "Entrada Livre", etc.
-                    htmlBilhetes = `<div class="tour-ticket"><a style="cursor:default;">${c.infoExtra}</a></div>`;
-                }
-                
-                // Monta o HTML final da linha
-                return `
-                    <li>
-                        <div class="tour-date">${diaCalculado}<span>${mesCalculado}<br></span></div>
-                        <div class="tour-info">${c.nome}</div>
-                        <div class="tour-info3">${c.local}</div>
-                        ${htmlProjeto}
-                        ${htmlBilhetes}
-                    </li>
-                `;
-            }
+                  function safeURL(value) {
+                        if (typeof value !== "string") return null;
+                        try {
+                              var url = new URL(value, window.location.href);
+                              return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+                        } catch (error) {
+                              return null;
+                        }
+                  }
 
-            // --- RENDERIZAR CONCERTOS FUTUROS ---
-            const listaFuturos = document.getElementById('lista-futuros');
-            listaFuturos.innerHTML = '';
-            
-            if (futuros.length > 0) {
-                futuros.forEach(c => {
-                    listaFuturos.innerHTML += gerarHTMLConcerto(c);
-                });
-            } else {
-                // Esconde a secção se não houver datas futuras
-                document.getElementById('seccao-futuros').style.display = 'none';
-            }
+                  function localityFromLocal(local) {
+                        if (typeof local !== "string") return undefined;
+                        var parts = local.split(",").map(function (part) {
+                              return part.trim();
+                        }).filter(Boolean);
+                        if (parts.length >= 2 && /^[A-Z]{2}$/.test(parts[parts.length - 1])) {
+                              return parts[parts.length - 2];
+                        }
+                        return parts.length ? parts[0] : undefined;
+                  }
 
-            // --- RENDERIZAR CONCERTOS PASSADOS (ARQUIVO) ---
-            const containerPassados = document.getElementById('seccao-passados');
-            containerPassados.innerHTML = '';
+                  function createConcerto(concerto, showYear, today) {
+                        var date = parseISODate(concerto.isoDate);
+                        if (!date) return null;
 
-            if (passados.length > 0) {
-                // Título principal do Arquivo
-                containerPassados.innerHTML += `<h2 class="past-dates-title" style="margin-top: 60px; margin-bottom: 30px;">PAST DATES</h2>`;
-                
-                // Agrupar as datas passadas por ano
-                const concertosPorAno = {};
-                passados.forEach(c => {
-                    const ano = c.isoDate.split('-')[0];
-                    if (!concertosPorAno[ano]) {
-                        concertosPorAno[ano] = [];
-                    }
-                    concertosPorAno[ano].push(c);
-                });
+                        var isFuture = date.getTime() >= today.getTime();
+                        var item = document.createElement("li");
 
-                // Ordenar os anos do mais recente para o mais antigo (Ex: 2025, 2024...)
-                const anosOrdenados = Object.keys(concertosPorAno).sort((a, b) => b - a);
+                        var dateBox = document.createElement("div");
+                        dateBox.className = "tour-date";
+                        dateBox.appendChild(document.createTextNode(concerto.diaExtra || String(date.getDate())));
 
-                anosOrdenados.forEach(ano => {
-                    // Título do Ano
-                    containerPassados.innerHTML += `<h3 class="ano-titulo" style="margin-bottom: 20px;">${ano}</h3>`;
-                    
-                    // Abre a lista com a sua classe de CSS
-                    let htmlListaAno = `<ul class="tour-list">`;
-                    
-                    // Adiciona cada concerto desse ano à lista
-                    concertosPorAno[ano].forEach(c => {
-                        htmlListaAno += gerarHTMLConcerto(c);
-                    });
-                    
-                    // Fecha a lista
-                    htmlListaAno += `</ul>`;
-                    
-                    containerPassados.innerHTML += htmlListaAno;
-                });
-            }
-        })
-        .catch(error => console.error('Erro ao carregar concertos:', error));
-      </script>   
+                        var month = document.createElement("span");
+                        month.appendChild(document.createTextNode(meses[date.getMonth()]));
+                        dateBox.appendChild(month);
+
+                        if (showYear) {
+                              var year = document.createElement("span");
+                              year.className = "tour-year";
+                              year.appendChild(document.createTextNode(String(date.getFullYear())));
+                              dateBox.appendChild(year);
+                        }
+
+                        item.appendChild(dateBox);
+
+                        var name = document.createElement("div");
+                        name.className = "tour-info";
+                        name.textContent = concerto.nome || "";
+                        item.appendChild(name);
+
+                        if (concerto.local) {
+                              var local = document.createElement("div");
+                              local.className = "tour-info3";
+                              local.textContent = concerto.local;
+                              item.appendChild(local);
+                        }
+
+                        if (typeof concerto.projeto === "string" && concerto.projeto.trim() !== "") {
+                              var projeto = document.createElement("div");
+                              projeto.className = "tour-info2";
+                              projeto.textContent = concerto.projeto;
+                              item.appendChild(projeto);
+                        }
+
+                        if (isFuture) {
+                              var ticket = document.createElement("div");
+                              ticket.className = "tour-ticket";
+                              var ticketURL = safeURL(concerto.bilhetes);
+                              if (ticketURL) {
+                                    var link = document.createElement("a");
+                                    link.href = ticketURL;
+                                    link.target = "_blank";
+                                    link.rel = "noopener noreferrer";
+                                    link.textContent = "Bilhetes";
+                                    ticket.appendChild(link);
+                              } else if (typeof concerto.infoExtra === "string" && concerto.infoExtra.trim() !== "") {
+                                    var info = document.createElement("span");
+                                    info.className = "tour-ticket-text";
+                                    info.textContent = concerto.infoExtra;
+                                    ticket.appendChild(info);
+                              }
+                              if (ticket.childNodes.length > 0) item.appendChild(ticket);
+                        }
+
+                        return item;
+                  }
+
+                  function buildEventSchema(futuros) {
+                        return {
+                              "@context": "https://schema.org",
+                              "@graph": futuros.map(function (concerto) {
+                                    var date = parseISODate(concerto.isoDate);
+                                    if (!date) return null;
+
+                                    var locality = localityFromLocal(concerto.local);
+                                    var address = {
+                                          "@type": "PostalAddress",
+                                          "addressCountry": "PT"
+                                    };
+                                    if (locality) address.addressLocality = locality;
+
+                                    var event = {
+                                          "@type": "Event",
+                                          "name": "Leonardo Patrício" + (concerto.projeto ? " — " + concerto.projeto : ""),
+                                          "startDate": concerto.isoDate,
+                                          "eventStatus": "https://schema.org/EventScheduled",
+                                          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                                          "description": "Live performance by Leonardo Patrício" + (concerto.projeto ? " (" + concerto.projeto + ")" : ""),
+                                          "location": {
+                                                "@type": "Place",
+                                                "name": concerto.nome || "",
+                                                "address": address
+                                          }
+                                    };
+
+                                    var ticketURL = safeURL(concerto.bilhetes);
+                                    if (ticketURL) {
+                                          event.offers = {
+                                                "@type": "Offer",
+                                                "url": ticketURL,
+                                                "availability": "https://schema.org/InStock"
+                                          };
+                                    }
+
+                                    return event;
+                              }).filter(Boolean)
+                        };
+                  }
+
+                  function updateEventSchema(futuros) {
+                        var script = document.getElementById("event-schema");
+                        if (!script) {
+                              script = document.createElement("script");
+                              script.type = "application/ld+json";
+                              script.id = "event-schema";
+                              document.head.appendChild(script);
+                        }
+                        script.textContent = JSON.stringify(buildEventSchema(futuros)).replace(/</g, "\\u003c");
+                  }
+
+                  function renderConcertos(concertos) {
+                        if (!Array.isArray(concertos)) throw new Error("Unexpected data format");
+
+                        var today = startOfToday();
+                        var futuros = [];
+                        var passados = [];
+
+                        concertos.forEach(function (concerto) {
+                              var date = parseISODate(concerto.isoDate);
+                              if (!date) {
+                                    console.warn("Skipping invalid concert date:", concerto.isoDate);
+                                    return;
+                              }
+                              if (date.getTime() >= today.getTime()) futuros.push(concerto);
+                              else passados.push(concerto);
+                        });
+
+                        futuros.sort(function (a, b) {
+                              return parseISODate(a.isoDate) - parseISODate(b.isoDate);
+                        });
+                        passados.sort(function (a, b) {
+                              return parseISODate(b.isoDate) - parseISODate(a.isoDate);
+                        });
+
+                        var futurosList = document.getElementById("lista-futuros");
+                        var futurosEmpty = document.getElementById("futuros-empty");
+                        var passadosContent = document.getElementById("passados-content");
+                        var passadosEmpty = document.getElementById("passados-empty");
+
+                        var futureFragment = document.createDocumentFragment();
+                        futuros.forEach(function (concerto) {
+                              var item = createConcerto(concerto, true, today);
+                              if (item) futureFragment.appendChild(item);
+                        });
+                        futurosList.replaceChildren(futureFragment);
+                        futurosEmpty.hidden = futuros.length > 0;
+                        updateEventSchema(futuros);
+
+                        var pastFragment = document.createDocumentFragment();
+                        if (passados.length === 0) {
+                              passadosEmpty.hidden = false;
+                              return;
+                        }
+                        passadosEmpty.hidden = true;
+
+                        var byYear = {};
+                        passados.forEach(function (concerto) {
+                              var year = String(parseISODate(concerto.isoDate).getFullYear());
+                              if (!byYear[year]) byYear[year] = [];
+                              byYear[year].push(concerto);
+                        });
+
+                        var years = Object.keys(byYear).sort(function (a, b) {
+                              return Number(b) - Number(a);
+                        });
+
+                        years.forEach(function (year, index) {
+                              var details = document.createElement("details");
+                              details.className = "year-group";
+                              if (index === 0) details.open = true;
+
+                              var summary = document.createElement("summary");
+                              summary.appendChild(document.createTextNode(year));
+                              details.appendChild(summary);
+
+                              var list = document.createElement("ul");
+                              list.className = "tour-list";
+                              byYear[year].forEach(function (concerto) {
+                                    var item = createConcerto(concerto, false, today);
+                                    if (item) list.appendChild(item);
+                              });
+                              details.appendChild(list);
+                              pastFragment.appendChild(details);
+                        });
+
+                        passadosContent.replaceChildren(pastFragment);
+                  }
+
+                  var loading = document.getElementById("live-loading");
+                  var errorBox = document.getElementById("live-error");
+                  var retryBtn = document.getElementById("retry-live");
+
+                  function loadConcertos() {
+                        errorBox.hidden = true;
+                        loading.hidden = false;
+
+                        fetch("live/concertos.json", { cache: "no-cache" })
+                              .then(function (response) {
+                                    if (!response.ok) throw new Error("HTTP " + response.status);
+                                    return response.json();
+                              })
+                              .then(function (data) {
+                                    renderConcertos(data);
+                              })
+                              .catch(function (error) {
+                                    console.error("Erro ao carregar concertos:", error);
+                                    document.getElementById("lista-futuros").replaceChildren();
+                                    document.getElementById("passados-content").replaceChildren();
+                                    document.getElementById("futuros-empty").hidden = true;
+                                    document.getElementById("passados-empty").hidden = true;
+                                    errorBox.hidden = false;
+                              })
+                              .finally(function () {
+                                    loading.hidden = true;
+                              });
+                  }
+
+                  if (retryBtn) retryBtn.addEventListener("click", loadConcertos);
+                  loadConcertos();
+            })();
+      </script>
 
 </body>
 </html>
